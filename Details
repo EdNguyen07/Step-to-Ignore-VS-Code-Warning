@@ -1,0 +1,55 @@
+Step 1: Create a PMD ruleset file
+
+In your Salesforce project root folder (same level as force-app), create a file named:
+
+.pmdruleset.xml
+
+Paste this exact content:
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Custom Apex Rules"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0
+                             http://pmd.sourceforge.net/ruleset_2_0_0.xsd">
+
+    <description>
+        Custom PMD ruleset for Apex
+    </description>
+
+    <!-- Import all Apex Code Style rules -->
+    <rule ref="category/apex/codestyle.xml">
+        <!-- Disable this rule globally -->
+        <exclude name="PropertyNamingConventions"/>
+    </rule>
+
+</ruleset>
+
+
+✅ This keeps all code-style rules except PropertyNamingConventions.
+
+Step 2: Tell VS Code to use this ruleset
+
+Open VS Code → Settings (JSON)
+(Ctrl + Shift + P → “Preferences: Open Settings (JSON)”)
+
+Add this:
+
+"apexPMD.rulesets": [
+    "${workspaceFolder}/.pmdruleset.xml"
+]
+
+// OR USE CURRENT FILE ON THE SYSTEM
+
+
+Save the file.
+
+Step 3: Restart PMD / VS Code
+
+Do one of the following:
+
+Reload VS Code
+OR
+
+Command Palette → Developer: Reload Window
+
+This is important—PMD won’t pick up changes until reload.
